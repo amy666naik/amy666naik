@@ -1,53 +1,80 @@
-# Ameena Naik
+<h1 align="center">Ameena Naik</h1>
 
-India · [ameenanaik24@gmail.com](mailto:ameenanaik24@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ameena-naik-a72580287)
+<p align="center">
+  <b>Computer vision and machine learning</b> · Final-year AI &amp; Data Science student · IEEE Xplore co-author
+</p>
 
+<p align="center">
+  <a href="https://www.linkedin.com/in/ameena-naik-a72580287"><img src="https://img.shields.io/badge/LinkedIn-Ameena%20Naik-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:ameenanaik24@gmail.com"><img src="https://img.shields.io/badge/Email-ameenanaik24%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
 
 ---
 
-## Summary
+I build computer vision systems that measure things from photos, and I test them hard enough to trust the numbers they give. My main project, **FishMeasure**, finds, identifies and sizes every fish in a catch photo so that fisheries can be monitored from a phone camera.
 
-Final-year AI and Data Science undergraduate (graduating May 2027) and co-author of an IEEE Xplore 2026 paper on open-vocabulary semantic segmentation with CLIP. I build and rigorously evaluate vision models for real-world images, and want to apply them to coral reef fisheries monitoring, where reliable species ID and sizing from catch photos supports sustainable, food-secure fisheries.
+- **Now:** taking FishMeasure from benchmark photos to real field photos and new species
+- **Research:** efficient open-vocabulary semantic segmentation (UE-CLIP, IEEE Xplore 2026)
+- **Interested in:** computer vision for environmental monitoring, measurement from images, careful model evaluation
+- **Education:** B.E. Artificial Intelligence and Data Science, S. G. Balekundri Institute of Technology, India (2027)
 
-## Education
+---
 
-**B.E. Artificial Intelligence and Data Science**, S. G. Balekundri Institute of Technology (SGBIT), India — CGPA 8.0/10, expected May 2027
+## Featured work
+
+| Project | Highlights | Stack |
+|:--|:--|:--|
+| **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos | 99.3% of fish found · 99.6% species accuracy · 1.11 cm mean length error on 3,759 held-out fish · 65 automated tests | PyTorch, YOLO11, OpenCV |
+| **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute · 46.9 FPS | PyTorch, CLIP, ViT-Adapter |
+| **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection with a cancel countdown, manual SOS, emergency state machine, guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
+| **[AeroSense](https://github.com/amy666naik/AeroSense)**<br>Acoustic fault detection for UAV propellers | 96.0% accuracy, 0.961 macro F1 across 4 damage classes · autoencoder for unseen faults (F1 0.928, ROC-AUC 0.909) · Grad-CAM | PyTorch, Librosa, FastAPI |
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/amy666naik/FishMeasure/main/reports/autofish_quick_run/fig_real_tilt.png" width="620" alt="Length error versus camera tilt on real AutoFish photos: 27.5% at 40 degrees without correction, 5.5% with perspective correction">
+  <br>
+  <sub>FishMeasure on real photos: at a 40° camera tilt, perspective correction keeps length error at 5.5% instead of 27.5%.</sub>
+</p>
+
+---
 
 ## Publication
 
-**Entropy-Guided Adaptive Prompt Sparsification for Efficient Open-Vocabulary Semantic Segmentation**
+**Entropy-Guided Adaptive Prompt Sparsification for Efficient Open-Vocabulary Semantic Segmentation**<br>
 Co-author · ICon INDIA 2026 · IEEE Xplore (in press)
 
-- Proposed UE-CLIP: a frozen CLIP ViT-L/14-336 backbone with multi-label class prediction that keeps only likely class prompts, plus a ViT-Adapter and UPerNet decoder.
-- On ADE20K (150 classes), reached 51.89% mIoU, ahead of CLIP-SP (51.46%), while cutting the average prompt budget from 30 to 7 (−76.7%).
-- Cut cross-attention compute 4.3× and ran at 46.9 FPS; built the full training, inference and benchmarking pipeline in PyTorch.
+---
 
-## Projects
+## Tech stack
 
-### [FishMeasure](https://github.com/amy666naik/FishMeasure) — Fish Species ID and Length Measurement from Catch Photos
+**Languages**<br>
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 
-- Built an open-source pipeline: YOLO11 segmentation, a species classifier, ArUco-board perspective correction and skeleton-midline length, with leakage-safe splits and 65 automated tests.
-- On held-out AutoFish groups (3,759 fish): 99.3% of fish found, mask mAP50-95 93.6, 99.6% species accuracy; length error 1.7% on separated fish, 3.6% (MAE 1.11 cm) on all fish after a learned correction.
-- Ran an image-settings experiment on real AutoFish photos (9 conditions × 4 levels): perspective correction kept length error at 5.5% at a 40° tilt vs 27.5% without it; motion blur, not exposure or glare, was the main failure. Wrote a field-pilot protocol from the results.
+**Machine learning and computer vision**<br>
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+![YOLO](https://img.shields.io/badge/Ultralytics%20YOLO-111F68?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white)
 
-### [Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick) — AI-Powered Assistive Mobility System · Team project
+**Backend, testing and tools**<br>
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
 
-- Team-built smart cane for visually impaired users: YOLOv8n object detection, sensors, GPS, ESP32 firmware and an Android companion app.
-- Built the safety and emergency module: fall detection with a cancel countdown to cut false alarms, manual SOS, an emergency state machine and guardian alerts with map links (12 automated tests; [pull request #8](https://github.com/gee-46/smart-blind-stick/pull/8)).
+**Evaluation and statistics:** mIoU, F1, ROC-AUC, leakage-safe splits, error analysis, mixed-effects models, bootstrap confidence intervals, Bland–Altman analysis
 
-### [AeroSense](https://github.com/amy666naik/AeroSense) — Acoustic Fault and Anomaly Detection for UAV Propellers
+---
 
-- Trained a compact CNN (106K parameters) on 64-band log-Mel spectrograms from the TII UAV Propeller Anomaly Audio Dataset (293 recordings, 18,569 segments): 96.0% test accuracy and 0.961 macro F1 across 4 damage-severity classes.
-- Added a convolutional autoencoder trained only on normal audio to flag faults the classifier never saw: F1 0.928, ROC-AUC 0.909.
-- Split data by recording to prevent leakage, fitted the anomaly threshold on validation data only, and explained predictions with Grad-CAM; served models through FastAPI with 75 passing automated tests.
+## Certification
 
-## Skills
+Introduction to Large Language Models (NPTEL)
 
-- **Computer vision and audio:** PyTorch, OpenCV, CLIP, YOLO11, semantic and instance segmentation, ArUco camera calibration, autoencoders, Librosa, Grad-CAM
-- **Evaluation:** mIoU, accuracy/F1, ROC-AUC, error analysis, leakage-safe splits, baselines, speed benchmarks
-- **Statistics:** mixed-effects models, bootstrap confidence intervals, Bland–Altman, cluster-robust regression
-- **Programming and tools:** Python, C/C++, Java, NumPy, SciPy, Pandas, scikit-learn, FastAPI, Pytest, Git
+---
 
-## Certifications
-
-Introduction to Large Language Models (NPTEL) 
+<p align="center"><i>Open to research internships in computer vision and environmental monitoring.</i></p>
