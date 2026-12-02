@@ -2,7 +2,6 @@
 
 India · [ameenanaik24@gmail.com](mailto:ameenanaik24@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ameena-naik-a72580287)
 
-*Computer Vision Research · Species ID & Measurement from Images · AI for Environmental Monitoring*
 
 ---
 
