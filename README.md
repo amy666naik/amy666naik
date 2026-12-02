@@ -14,8 +14,6 @@ Final-year AI and Data Science undergraduate (graduating May 2027) and co-author
 
 **B.E. Artificial Intelligence and Data Science**, S. G. Balekundri Institute of Technology (SGBIT), India — CGPA 8.0/10, expected May 2027
 
-Class XII, R. L. P.U. College of Science — 84% · Class X, Love Dale Central School — 88%
-
 ## Publication
 
 **Entropy-Guided Adaptive Prompt Sparsification for Efficient Open-Vocabulary Semantic Segmentation**
@@ -35,8 +33,8 @@ Co-author · ICon INDIA 2026 · IEEE Xplore (in press)
 
 ### [Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick) — AI-Powered Assistive Mobility System · Team project
 
-- Software for a smart cane for visually impaired users: YOLOv8n detection and tracking with direction, monocular distance and approaching-vehicle alerts (about 10 FPS on a CPU).
-- FastAPI backend for GPS tracking and SOS alerts; 129 automated tests; hardware in progress.
+- Team-built smart cane for visually impaired users: YOLOv8n object detection, sensors, GPS, ESP32 firmware and an Android companion app.
+- Built the safety and emergency module: fall detection with a cancel countdown to cut false alarms, manual SOS, an emergency state machine and guardian alerts with map links (12 automated tests; [pull request #8](https://github.com/gee-46/smart-blind-stick/pull/8)).
 
 ### [AeroSense](https://github.com/amy666naik/AeroSense) — Acoustic Fault and Anomaly Detection for UAV Propellers
 
