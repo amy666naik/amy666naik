@@ -50,4 +50,4 @@ Co-author · ICon INDIA 2026 · IEEE Xplore (in press)
 
 ## Certifications
 
-Introduction to Large Language Models (NPTEL) · IELTS: 7.5
+Introduction to Large Language Models (NPTEL) 
