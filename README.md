@@ -47,9 +47,10 @@ Also: [AeroSense](https://github.com/amy666naik/AeroSense), acoustic fault detec
 
 ```mermaid
 flowchart TB
-    A[Image → frozen CLIP<br/>ViT-L/14-336] --> B[Multi-label class prediction<br/>+ dynamic prompt selection]
-    B -->|about 7 of 30 prompts| C[ViT-Adapter + UPerNet<br/>→ segmentation map]
+    A[Image →<br/>frozen CLIP<br/>ViT-L/14-336] --> B[Multi-label<br/>class prediction<br/>+ dynamic<br/>prompt selection]
+    B -->|about 7 of 30 prompts| C[ViT-Adapter<br/>+ UPerNet]
     A --> C
+    C --> D[Segmentation<br/>map]
 ```
 
 - A lightweight multi-label classifier predicts which classes are likely in the image, and only those class prompts go on to segmentation: 7 on average instead of 30.
@@ -88,8 +89,8 @@ stateDiagram-v2
     [*] --> IDLE
     IDLE --> PENDING_CONFIRMATION: fall detected
     IDLE --> ACTIVE_SOS: SOS button
-    PENDING_CONFIRMATION --> CANCELLED: user cancels within 20 s
-    PENDING_CONFIRMATION --> ACTIVE_SOS: no response in 20 s
+    PENDING_CONFIRMATION --> CANCELLED: cancelled in 20 s
+    PENDING_CONFIRMATION --> ACTIVE_SOS: no reply in 20 s
     ACTIVE_SOS --> RESOLVED: guardian resolves
     CANCELLED --> IDLE
     RESOLVED --> IDLE
