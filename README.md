@@ -1,6 +1,14 @@
 <h1 align="center">Ameena Naik</h1>
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/typing-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/typing-light.svg">
+    <img src="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/typing-light.svg" width="600" alt="Building computer vision systems · Efficient open-vocabulary segmentation · Measuring objects from photos · Safety features for assistive devices · Testing models until the numbers hold up">
+  </picture>
+</p>
+
+<p align="center">
   <b>Computer vision and machine learning</b> · Final-year AI &amp; Data Science student · IEEE Xplore author
 </p>
 
@@ -28,6 +36,73 @@ I build and evaluate machine learning systems, mostly in computer vision, and I 
 | **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection, manual SOS and guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
 
 Also: [AeroSense](https://github.com/amy666naik/AeroSense), acoustic fault detection for UAV propellers (PyTorch, Librosa)
+
+### How they work
+
+<sub>Click a project to open it.</sub>
+
+<details>
+<summary><b>UE-CLIP</b> · keeps only the prompts an image needs</summary>
+<br>
+
+```mermaid
+flowchart LR
+    A[Image] --> B[Frozen CLIP<br/>ViT-L/14-336]
+    B --> C[Multi-label class prediction<br/>+ entropy-guided prompt selection]
+    C -->|about 7 of 30 prompts| D[ViT-Adapter +<br/>UPerNet decoder]
+    B --> D
+    D --> E[Segmentation map]
+```
+
+- A lightweight multi-label classifier predicts which classes are likely in the image, and only those class prompts go on to segmentation: 7 on average instead of 30.
+- Fewer prompts means 4.3× less cross-attention compute and 46.9 FPS, at 51.89% mIoU on ADE20K (150 classes), ahead of CLIP-SP (51.46%).
+- I built the full training, inference and benchmarking pipeline in PyTorch.
+
+</details>
+
+<details>
+<summary><b>FishMeasure</b> · from a catch photo to species and length</summary>
+<br>
+
+```mermaid
+flowchart LR
+    A[Catch photo<br/>on a printed board] --> B[ArUco markers<br/>to homography]
+    A --> C[YOLO11-seg<br/>finds each fish]
+    C --> D[Species<br/>classifier]
+    C --> E[Midline length<br/>in cm]
+    B --> E
+    D --> F[Per-fish table<br/>and catch indicators]
+    E --> F
+```
+
+- One class-agnostic YOLO11 model finds every fish and a separate classifier names the species, so adding new species means retraining only the classifier.
+- Length is measured in centimetres on the board plane, along a midline that follows bent fish. The board also corrects camera tilt: 5.5% error at 40° instead of 27.5%.
+- Evaluated with leakage-safe splits by fish group and cluster-bootstrap confidence intervals; 65 tests run on every push.
+
+</details>
+
+<details>
+<summary><b>Smart Blind Stick</b> · the emergency module I built</summary>
+<br>
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> IDLE
+    IDLE --> PENDING_CONFIRMATION: fall detected
+    IDLE --> ACTIVE_SOS: SOS button
+    PENDING_CONFIRMATION --> CANCELLED: user cancels within 20 s
+    PENDING_CONFIRMATION --> ACTIVE_SOS: no response in 20 s
+    ACTIVE_SOS --> RESOLVED: guardian resolves
+    CANCELLED --> IDLE
+    RESOLVED --> IDLE
+```
+
+- Fall detection combines four signals into a confidence score: free fall (below 0.6 g), an impact spike (above 2.4 g), a tilt past 40° and 2.5 s of stillness.
+- A 20-second window lets the user cancel a false alarm; if there is no response, the stick escalates to SOS on its own.
+- Guardians get an alert with a Google Maps link, every incident is logged, and 12 automated tests cover the flow.
+
+</details>
 
 ---
 
@@ -68,6 +143,16 @@ Author · ICon INDIA 2026 · IEEE Xplore (in press)
 ## Certification
 
 Introduction to Large Language Models (NPTEL)
+
+---
+
+## GitHub activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amy666naik/amy666naik/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/amy666naik/amy666naik/output/github-snake.svg">
+  <img src="https://raw.githubusercontent.com/amy666naik/amy666naik/output/github-snake.svg" alt="A snake eating Ameena's GitHub contribution graph, redrawn every day">
+</picture>
 
 ---
 

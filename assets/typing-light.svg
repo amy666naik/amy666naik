@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="44" viewBox="0 0 600 44" role="img" aria-label="Building computer vision systems · Efficient open-vocabulary segmentation · Measuring objects from photos · Safety features for assistive devices · Testing models until the numbers hold up">
+  <title>Building computer vision systems · Efficient open-vocabulary segmentation · Measuring objects from photos · Safety features for assistive devices · Testing models until the numbers hold up</title>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 22px; fill: #0969DA; }
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) { .anim { display: none; } .still { display: inline; } }
+  </style>
+  <g class="anim">
+    <path id="p0">
+      <animate id="t0" attributeName="d" begin="0s;t4.end" dur="6000ms" fill="remove" values="m0,22.0 h0 ; m0,22.0 h600 ; m0,22.0 h600 ; m0,22.0 h0" keyTimes="0;0.5833;0.8500;1"/>
+    </path>
+    <text x="50%" text-anchor="middle" dominant-baseline="middle"><textPath xlink:href="#p0">Building computer vision systems</textPath></text>
+    <path id="p1">
+      <animate id="t1" attributeName="d" begin="t0.end" dur="6000ms" fill="remove" values="m0,22.0 h0 ; m0,22.0 h600 ; m0,22.0 h600 ; m0,22.0 h0" keyTimes="0;0.5833;0.8500;1"/>
+    </path>
+    <text x="50%" text-anchor="middle" dominant-baseline="middle"><textPath xlink:href="#p1">Efficient open-vocabulary segmentation</textPath></text>
+    <path id="p2">
+      <animate id="t2" attributeName="d" begin="t1.end" dur="6000ms" fill="remove" values="m0,22.0 h0 ; m0,22.0 h600 ; m0,22.0 h600 ; m0,22.0 h0" keyTimes="0;0.5833;0.8500;1"/>
+    </path>
+    <text x="50%" text-anchor="middle" dominant-baseline="middle"><textPath xlink:href="#p2">Measuring objects from photos</textPath></text>
+    <path id="p3">
+      <animate id="t3" attributeName="d" begin="t2.end" dur="6000ms" fill="remove" values="m0,22.0 h0 ; m0,22.0 h600 ; m0,22.0 h600 ; m0,22.0 h0" keyTimes="0;0.5833;0.8500;1"/>
+    </path>
+    <text x="50%" text-anchor="middle" dominant-baseline="middle"><textPath xlink:href="#p3">Safety features for assistive devices</textPath></text>
+    <path id="p4">
+      <animate id="t4" attributeName="d" begin="t3.end" dur="6000ms" fill="remove" values="m0,22.0 h0 ; m0,22.0 h600 ; m0,22.0 h600 ; m0,22.0 h0" keyTimes="0;0.5833;0.8500;1"/>
+    </path>
+    <text x="50%" text-anchor="middle" dominant-baseline="middle"><textPath xlink:href="#p4">Testing models until the numbers hold up</textPath></text>
+  </g>
+  <text class="still" x="50%" y="22.0" text-anchor="middle" dominant-baseline="middle">Building computer vision systems</text>
+</svg>
