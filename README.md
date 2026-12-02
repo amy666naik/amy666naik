@@ -1,7 +1,7 @@
 <h1 align="center">Ameena Naik</h1>
 
 <p align="center">
-  <b>Computer vision and machine learning</b> · Final-year AI &amp; Data Science student · IEEE Xplore co-author
+  <b>Computer vision and machine learning</b> · Final-year AI &amp; Data Science student · IEEE Xplore author
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ I build computer vision systems that measure things from photos, and I test them
 ## Publication
 
 **Entropy-Guided Adaptive Prompt Sparsification for Efficient Open-Vocabulary Semantic Segmentation**<br>
-Co-author · ICon INDIA 2026 · IEEE Xplore (in press)
+Author · ICon INDIA 2026 · IEEE Xplore (in press)
 
 ---
 
