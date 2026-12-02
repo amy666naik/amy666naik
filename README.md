@@ -46,12 +46,10 @@ Also: [AeroSense](https://github.com/amy666naik/AeroSense), acoustic fault detec
 <br>
 
 ```mermaid
-flowchart LR
-    A[Image] --> B[Frozen CLIP<br/>ViT-L/14-336]
-    B --> C[Multi-label class prediction<br/>+ entropy-guided prompt selection]
-    C -->|about 7 of 30 prompts| D[ViT-Adapter +<br/>UPerNet decoder]
-    B --> D
-    D --> E[Segmentation map]
+flowchart TB
+    A[Image → frozen CLIP<br/>ViT-L/14-336] --> B[Multi-label class prediction<br/>+ dynamic prompt selection]
+    B -->|about 7 of 30 prompts| C[ViT-Adapter + UPerNet<br/>→ segmentation map]
+    A --> C
 ```
 
 - A lightweight multi-label classifier predicts which classes are likely in the image, and only those class prompts go on to segmentation: 7 on average instead of 30.
@@ -65,7 +63,7 @@ flowchart LR
 <br>
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Catch photo<br/>on a printed board] --> B[ArUco markers<br/>to homography]
     A --> C[YOLO11-seg<br/>finds each fish]
     C --> D[Species<br/>classifier]
@@ -87,7 +85,6 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-    direction LR
     [*] --> IDLE
     IDLE --> PENDING_CONFIRMATION: fall detected
     IDLE --> ACTIVE_SOS: SOS button
@@ -144,8 +141,7 @@ Author · ICon INDIA 2026 · IEEE Xplore (in press)
 
 Introduction to Large Language Models (NPTEL)
 
----
-
+<!-- Contribution snake: hidden until the contribution graph fills up. To show it, delete this line and the closing line below.
 ## GitHub activity
 
 <picture>
@@ -153,6 +149,7 @@ Introduction to Large Language Models (NPTEL)
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/amy666naik/amy666naik/output/github-snake.svg">
   <img src="https://raw.githubusercontent.com/amy666naik/amy666naik/output/github-snake.svg" alt="A snake eating Ameena's GitHub contribution graph, redrawn every day">
 </picture>
+-->
 
 ---
 
