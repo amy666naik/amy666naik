@@ -11,29 +11,23 @@
 
 ---
 
-I build computer vision systems that measure things from photos, and I test them hard enough to trust the numbers they give. My main project, **FishMeasure**, finds, identifies and sizes every fish in a catch photo so that fisheries can be monitored from a phone camera.
+I build and evaluate machine learning systems, mostly in computer vision, and I test them carefully enough to trust the numbers they give. My work so far spans efficient open-vocabulary segmentation, measuring objects from photos and safety features for an assistive device.
 
-- **Now:** taking FishMeasure from benchmark photos to real field photos and new species
 - **Research:** efficient open-vocabulary semantic segmentation (UE-CLIP, IEEE Xplore 2026)
-- **Interested in:** computer vision for environmental monitoring, measurement from images, careful model evaluation
+- **Interested in:** computer vision, efficient deep learning, applied ML for real-world problems, careful model evaluation
 - **Education:** B.E. Artificial Intelligence and Data Science, S. G. Balekundri Institute of Technology, India (2027)
 
 ---
 
-## Featured work
+## Projects
 
 | Project | Highlights | Stack |
 |:--|:--|:--|
-| **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos | 99.3% of fish found · 99.6% species accuracy · 1.11 cm mean length error on 3,759 held-out fish · 65 automated tests | PyTorch, YOLO11, OpenCV |
-| **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute · 46.9 FPS | PyTorch, CLIP, ViT-Adapter |
-| **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection with a cancel countdown, manual SOS, emergency state machine, guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
-| **[AeroSense](https://github.com/amy666naik/AeroSense)**<br>Acoustic fault detection for UAV propellers | 96.0% accuracy, 0.961 macro F1 across 4 damage classes · autoencoder for unseen faults (F1 0.928, ROC-AUC 0.909) · Grad-CAM | PyTorch, Librosa, FastAPI |
+| **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute | PyTorch, CLIP, ViT-Adapter |
+| **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos | 99.6% species accuracy · 1.11 cm mean length error · perspective correction for tilted photos | PyTorch, YOLO11, OpenCV |
+| **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection, manual SOS and guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/amy666naik/FishMeasure/main/reports/autofish_quick_run/fig_real_tilt.png" width="620" alt="Length error versus camera tilt on real AutoFish photos: 27.5% at 40 degrees without correction, 5.5% with perspective correction">
-  <br>
-  <sub>FishMeasure on real photos: at a 40° camera tilt, perspective correction keeps length error at 5.5% instead of 27.5%.</sub>
-</p>
+Also: [AeroSense](https://github.com/amy666naik/AeroSense), acoustic fault detection for UAV propellers (PyTorch, Librosa)
 
 ---
 
@@ -77,4 +71,4 @@ Introduction to Large Language Models (NPTEL)
 
 ---
 
-<p align="center"><i>Open to research internships in computer vision and environmental monitoring.</i></p>
+<p align="center"><i>Open to research internships in computer vision and machine learning.</i></p>
