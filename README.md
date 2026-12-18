@@ -17,13 +17,32 @@
   <a href="mailto:ameenanaik24@gmail.com"><img src="https://img.shields.io/badge/Email-ameenanaik24%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
+<p align="center">
+  <a href="#projects">Projects</a> ·
+  <a href="#how-they-work">How they work</a> ·
+  <a href="#publication">Publication</a> ·
+  <a href="#journey">Journey</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#beyond-code">Beyond code</a>
+</p>
+
 ---
 
 I build and evaluate machine learning systems, mostly in computer vision, and I test them carefully enough to trust the numbers they give. My work so far spans efficient open-vocabulary segmentation, measuring objects from photos and safety features for an assistive device.
 
-- **Research:** efficient open-vocabulary semantic segmentation (UE-CLIP, IEEE Xplore 2026)
-- **Interested in:** computer vision, efficient deep learning, applied ML for real-world problems, careful model evaluation
-- **Education:** B.E. Artificial Intelligence and Data Science, S. G. Balekundri Institute of Technology, India (2027)
+```yaml
+name: Ameena Naik
+focus: [computer vision, efficient deep learning, model evaluation]
+research: UE-CLIP, efficient open-vocabulary segmentation (ICon INDIA 2026, IEEE Xplore)
+education: B.E. AI & Data Science, S. G. Balekundri Institute of Technology (2027)
+spoken: [English, Hindi, Arabic, Urdu, Marathi, Kannada]
+```
+
+**How I work**
+
+- **Measure before claiming.** Leakage-safe splits, confidence intervals and error analysis, so a reported number holds up on new data.
+- **Make it fast enough to use.** UE-CLIP cuts inference cost by 4.3× without losing accuracy.
+- **Ship it tested.** Scripted pipelines with automated tests: FishMeasure runs 65 tests in CI on every push.
 
 ---
 
@@ -32,7 +51,7 @@ I build and evaluate machine learning systems, mostly in computer vision, and I 
 | Project | Highlights | Stack |
 |:--|:--|:--|
 | **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute | PyTorch, CLIP, ViT-Adapter |
-| **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos | 99.6% species accuracy · 1.11 cm mean length error · perspective correction for tilted photos | PyTorch, YOLO11, OpenCV |
+| **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos<br>[![tests](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 99.6% species accuracy · 1.11 cm mean length error · perspective correction for tilted photos | PyTorch, YOLO11, OpenCV |
 | **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection, manual SOS and guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
 
 Also: [AeroSense](https://github.com/amy666naik/AeroSense), acoustic fault detection for UAV propellers (PyTorch, Librosa)
@@ -109,6 +128,33 @@ stateDiagram-v2
 **Entropy-Guided Adaptive Prompt Sparsification for Efficient Open-Vocabulary Semantic Segmentation**<br>
 Author · ICon INDIA 2026 · IEEE Xplore (in press)
 
+<details>
+<summary><b>The idea in one minute</b></summary>
+<br>
+
+Open-vocabulary segmentation models label every pixel by comparing the image with a text prompt for every class, even classes that clearly aren't in the picture. UE-CLIP first asks *which classes are likely here?* and only keeps those prompts. On ADE20K that means about 7 prompts instead of 30, 4.3× less cross-attention compute and 46.9 FPS, with accuracy slightly above the baseline (51.89% vs 51.46% mIoU).
+
+</details>
+
+---
+
+## Journey
+
+<details>
+<summary><b>Click to see the timeline</b></summary>
+<br>
+
+```mermaid
+timeline
+    2023 : Started B.E. in AI and Data Science
+    2026 : UE-CLIP paper at ICon INDIA (IEEE Xplore)
+         : Built FishMeasure
+         : Safety module for the Smart Blind Stick
+    2027 : Graduating
+```
+
+</details>
+
 ---
 
 ## Tech stack
@@ -154,4 +200,26 @@ Introduction to Large Language Models (NPTEL)
 
 ---
 
-<p align="center"><i>Open to research internships in computer vision and machine learning.</i></p>
+## Beyond code
+
+<details>
+<summary><b>A bit more about me</b></summary>
+<br>
+
+- Grew up in Jeddah, Saudi Arabia, by the Red Sea, which is where my interest in fisheries monitoring (and FishMeasure) comes from.
+- I enjoy the part where technology meets people: understanding the problem, building the solution and explaining it clearly.
+
+</details>
+
+<details>
+<summary><b>Ask me about</b></summary>
+<br>
+
+Efficient segmentation · measuring things from photos · evaluating models honestly · AI for fisheries and the ocean · turning a model into something people can use
+
+</details>
+
+---
+
+<p align="center"><i>Open to research collaborations in computer vision and machine learning.</i><br>
+<a href="mailto:ameenanaik24@gmail.com">Say hello</a> · <a href="#top">Back to top ↑</a></p>
