@@ -28,7 +28,7 @@
 
 ---
 
-I build and evaluate machine learning systems, mostly in computer vision, and I test them carefully enough to trust the numbers they give. My work so far spans efficient open-vocabulary segmentation, measuring objects from photos and safety features for an assistive device.
+I build and evaluate machine learning systems, mostly in computer vision, and I test them carefully enough to trust the numbers they give. My work so far spans efficient open-vocabulary segmentation, measuring objects from photos, an AI assistant that drafts price quotes, and safety features for an assistive device.
 
 ```yaml
 name: Ameena Naik
@@ -51,6 +51,7 @@ spoken: [English, Hindi, Arabic, Urdu, Marathi, Kannada]
 | Project | Highlights | Stack |
 |:--|:--|:--|
 | **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute | PyTorch, CLIP, ViT-Adapter |
+| **[ArzQuote](https://github.com/amy666naik/arzquote)**<br>AI assistant that turns messy customer messages in three languages into checked quotes<br>[![tests](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 36 messy sample messages: simple rules got 5 right, Gemini 3.8 Flash all 36 · the AI never sets a price · a person approves every quote | Python, Gemini, FastAPI, Streamlit |
 | **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos<br>[![tests](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 99.6% species accuracy · 1.11 cm mean length error · perspective correction for tilted photos | PyTorch, YOLO11, OpenCV |
 | **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection, manual SOS and guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
 
@@ -75,6 +76,25 @@ flowchart TB
 - A lightweight multi-label classifier predicts which classes are likely in the image, and only those class prompts go on to segmentation: 7 on average instead of 30.
 - Fewer prompts means 4.3× less cross-attention compute and 46.9 FPS, at 51.89% mIoU on ADE20K (150 classes), ahead of CLIP-SP (51.46%).
 - I built the full training, inference and benchmarking pipeline in PyTorch.
+
+</details>
+
+<details>
+<summary><b>ArzQuote</b> · from a messy message to a checked quote</summary>
+<br>
+
+```mermaid
+flowchart TB
+    A[Customer message<br/>English, Arabic,<br/>Hindi or Urdu] --> B[Language model<br/>reads what<br/>was asked]
+    B --> C[Checks against<br/>the message]
+    C --> D[Tested code<br/>works out prices]
+    D --> E[Reply drafted in<br/>their language]
+    E --> F[A person<br/>approves it]
+```
+
+- The model only reads the message. It never sees or writes a price, so it can't invent one.
+- A second company, in another country and industry, was added with three data files and no code changes.
+- Scored on 84 made-up messages kept aside for testing. On the 36 messy ones, simple rules got 5 fully right, Gemini 3.5 Flash-Lite 30 and Gemini 3.8 Flash all 36.
 
 </details>
 
@@ -150,6 +170,7 @@ timeline
     2026 : UE-CLIP paper at ICon INDIA (IEEE Xplore)
          : Built FishMeasure
          : Safety module for the Smart Blind Stick
+         : Built ArzQuote
     2027 : Graduating
 ```
 
