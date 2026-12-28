@@ -160,7 +160,7 @@ stateDiagram-v2
 
 - Fall detection combines four signals into a confidence score: free fall (below 0.6 g), an impact spike (above 2.4 g), a tilt past 40° and 2.5 s of stillness.
 - A 20-second window lets the user cancel a false alarm; if there is no response, the stick escalates to SOS on its own.
-- Guardians get an alert with a Google Maps link, every incident is logged, and 12 automated tests cover the flow.
+- The alert for guardians carries a Google Maps link and every incident is logged. Sending the alert is simulated for now. 12 automated tests cover the flow.
 
 </details>
 
