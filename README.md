@@ -28,7 +28,7 @@
 
 ---
 
-I build and evaluate machine learning systems, mostly in computer vision, and I test them carefully enough to trust the numbers they give. My work so far spans efficient open-vocabulary segmentation, measuring objects from photos, an AI assistant that drafts price quotes, and safety features for an assistive device.
+I build and evaluate machine learning systems, mostly in computer vision, and I test them carefully enough to trust the numbers they give. My work so far spans efficient open-vocabulary segmentation, measuring objects from photos, sealing shop bills so that nobody can change them, an AI assistant that drafts price quotes, and safety features for an assistive device.
 
 ```yaml
 name: Ameena Naik
@@ -51,11 +51,12 @@ spoken: [English, Hindi, Arabic, Urdu, Marathi, Kannada]
 | Project | Highlights | Stack |
 |:--|:--|:--|
 | **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute | PyTorch, CLIP, ViT-Adapter |
+| **[SahiSlip](https://github.com/amy666naik/sahislip)**<br>Seals a shop's bill inside its UPI payment, so a change made later shows · [try to fool it](https://amy666naik.github.io/sahislip/)<br>[![tests](https://github.com/amy666naik/sahislip/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/sahislip/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 300 made-up bills: caught all 150 that were changed after paying, against 76 without the seal, and stopped 5 of 150 honest ones · explains itself in English, Hindi, Marathi, Kannada and Urdu · the whole app, Python included, runs in the browser | Python, FastAPI, SQLite, React, TypeScript, ONNX |
 | **[ArzQuote](https://github.com/amy666naik/arzquote)**<br>AI assistant that turns messy customer messages in three languages into checked quotes<br>[![tests](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 36 messy sample messages: simple rules got 5 right, Gemini 3.8 Flash all 36 · the AI never sets a price · a person approves every quote | Python, Gemini, FastAPI, Streamlit |
 | **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos<br>[![tests](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 99.6% species accuracy · 1.11 cm mean length error · perspective correction for tilted photos | PyTorch, YOLO11, OpenCV |
 | **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection, manual SOS and guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
 
-Also: [AeroSense](https://github.com/amy666naik/AeroSense), acoustic fault detection for UAV propellers (PyTorch, Librosa)
+Also: [AeroSense](https://github.com/amy666naik/AeroSense) (team), acoustic fault detection for UAV propellers (PyTorch, Librosa)
 
 ### How they work
 
@@ -76,6 +77,30 @@ flowchart TB
 - A lightweight multi-label classifier predicts which classes are likely in the image, and only those class prompts go on to segmentation: 7 on average instead of 30.
 - Fewer prompts means 4.3× less cross-attention compute and 46.9 FPS, at 51.89% mIoU on ADE20K (150 classes), ahead of CLIP-SP (51.46%).
 - I built the full training, inference and benchmarking pipeline in PyTorch.
+
+</details>
+
+<details>
+<summary><b>SahiSlip</b> · change an item on a bill, and the UPI payment gives you away</summary>
+<br>
+
+```mermaid
+flowchart TB
+    A[Shop makes a bill] --> B[Everything on it becomes<br/>a seal of 16 letters]
+    B --> C[(Note of the<br/>UPI payment)]
+    A --> D[Staff send in<br/>a photo of the bill]
+    D --> E[The print and its<br/>QR code are read]
+    E --> F[Do the print, the code<br/>and the payment agree?]
+    C --> F
+    F --> G[An answer, with the<br/>evidence circled]
+    G --> H[Finance decides]
+```
+
+- Swap "earphones" for "printer cartridge" at the same price, and the total still fits the payment. The seal doesn't. The shop needs no new machine and signs up with nobody, because the bank already keeps the note.
+- No shop seals its bills yet, so I tested it on 300 made-up ones, photographed by a program. It caught all 150 that were changed after paying, and stopped 5 of 150 honest ones, all of them bad photos. Without the seal, the other checks caught 76.
+- Most bills have no seal. On 218 real receipts kept aside for testing, the other checks caught 30 of the 35 that volunteers had altered and stopped 20 of 183 genuine ones. The payments behind them were simulated.
+- I also asked Gemini directly whether 120 real receipts were altered. It wrongly accused 23 of 101 genuine ones. With Gemini only reading the figures, and the checks deciding with the payment and the picture to go on, that fell to 4.
+- The demo has no server. The same FastAPI service runs inside the page, with its database and both networks, so nothing you try is uploaded.
 
 </details>
 
@@ -170,7 +195,7 @@ timeline
     2026 : UE-CLIP paper at ICon INDIA (IEEE Xplore)
          : Built FishMeasure
          : Safety module for the Smart Blind Stick
-         : Built ArzQuote
+         : Built ArzQuote and SahiSlip
     2027 : Graduating
 ```
 
