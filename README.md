@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#projects">Projects</a> ·
+  <a href="#lets-connect">Let's connect</a> ·
   <a href="#how-they-work">How they work</a> ·
   <a href="#publication">Publication</a> ·
   <a href="#tech-stack">Tech stack</a> ·
@@ -27,36 +28,78 @@
 
 ---
 
-I take AI tools from a real problem to something people can try, and I measure whether they deserve to be trusted. Lately that means payments and language models. Before that it was computer vision.
+I take AI tools from a real problem to something people can try, and I measure whether they deserve to be trusted. Two of them run in your browser right now, with nothing to install.
 
-<p align="center">
-  <a href="https://amy666naik.github.io/sahislip/"><img src="https://raw.githubusercontent.com/amy666naik/sahislip/main/docs/demo.gif" width="100%" alt="An item on a shop bill is swapped. SahiSlip circles it in red, says what was really paid for, and finance sends the bill back."></a>
-  <br>
-  <b>SahiSlip</b> catches bills that were changed after they were paid. <a href="https://amy666naik.github.io/sahislip/">Try to fool it in your browser</a>
-</p>
+## Projects
 
-**How I work**
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<a href="https://amy666naik.github.io/sahislip/"><img src="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/sahislip.png" width="100%" alt="SahiSlip: change the bill, UPI will tell on you. A bill with a swapped item, what UPI paid, and the answer: don't pay this yet."></a>
+
+**SahiSlip** catches a bill that was changed after it was paid, because the bill is sealed inside its own UPI payment. In the test it caught all 150 changed bills. Without the seal, the same checks caught 76.
+
+**[Try to fool it](https://amy666naik.github.io/sahislip/)** · [Code](https://github.com/amy666naik/sahislip) · [![tests](https://github.com/amy666naik/sahislip/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/sahislip/actions/workflows/ci.yml)
+
+<sub>Python, FastAPI, SQL, React, TypeScript, ONNX</sub>
+
+</td>
+<td width="50%" valign="top">
+
+<a href="https://amy666naik.github.io/arzquote/"><img src="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/arzquote.png" width="100%" alt="ArzQuote: messy message in, checked price out. A Hinglish message on the left, the quotation made from it on the right."></a>
+
+**ArzQuote** turns a customer's messy message, in English, Arabic, Hinglish or Urdu, into a price quote. AI reads, tested code sets the price, and a person approves. On 36 messy messages simple rules got 5 right, and Gemini 3.8 Flash all 36.
+
+**[Give it a message](https://amy666naik.github.io/arzquote/)** · [Code](https://github.com/amy666naik/arzquote) · [![tests](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml)
+
+<sub>Python, Gemini, FastAPI, SQL, Streamlit, MCP</sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<a href="https://github.com/amy666naik/FishMeasure"><img src="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/fishmeasure.jpg" width="100%" alt="FishMeasure: how long is that fish? Two fish on a printed board, measured at 35.1 and 27.8 centimetres."></a>
+
+**FishMeasure** names a fish and measures it from a photo, even one taken from an angle. On 300 photos it had never seen, it got 99.6% of the species right and was 1.11 cm off on average.
+
+**[Code](https://github.com/amy666naik/FishMeasure)** · [Train it in Colab](https://colab.research.google.com/github/amy666naik/FishMeasure/blob/main/notebooks/FishMeasure_Colab.ipynb) · [![tests](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml)
+
+<sub>PyTorch, YOLO11, OpenCV</sub>
+
+</td>
+<td width="50%" valign="top">
+
+<a href="#publication"><img src="https://raw.githubusercontent.com/amy666naik/amy666naik/main/assets/ue-clip.png" width="100%" alt="UE-CLIP: it only asks about what's there. A labelled street, and thirty words of which only the seven that are in the picture are lit up."></a>
+
+**UE-CLIP** labels every pixel of an image, but first works out what is likely to be in it. That takes 4.3× less cross-attention compute, at 51.89% mIoU on ADE20K. First-author paper at ICon INDIA 2026, in press at IEEE.
+
+**[The idea in one minute](#publication)**
+
+<sub>PyTorch, CLIP, ViT-Adapter</sub>
+
+</td>
+</tr>
+</table>
+
+Also: [Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick) (team), an AI mobility aid for visually impaired users, where I built the safety and emergency module ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)), and [AeroSense](https://github.com/amy666naik/AeroSense) (team), acoustic fault detection for UAV propellers.
+
+## Let's connect
+
+- **Break something.** Get a changed bill past [SahiSlip](https://amy666naik.github.io/sahislip/), or send [ArzQuote](https://amy666naik.github.io/arzquote/) a message it can't read. Then tell me how you did it ([SahiSlip](https://github.com/amy666naik/sahislip/issues/new?template=wrong-answer.yml), [ArzQuote](https://github.com/amy666naik/arzquote/issues/new?template=misread.yml)).
+- **Build something with me.** These are a good size for a first pull request: [another Indian language](https://github.com/amy666naik/sahislip/issues/3), [a company from a trade you know](https://github.com/amy666naik/arzquote/issues/2), [more fish species](https://github.com/amy666naik/FishMeasure/issues/2).
+- **Spare one rupee.** Pay it by UPI and [tell me what your app did with the note](https://github.com/amy666naik/sahislip/issues/1). That is the one thing I can't test from my desk.
+- **Work or research?** I'm open to applied AI roles and research collaborations. Write to me on [LinkedIn](https://www.linkedin.com/in/ameena-naik-a72580287) or by [email](mailto:ameenanaik24@gmail.com).
+
+## How I work
 
 - **Start from the problem.** Anyone can edit a bill on a phone, but nobody can edit a payment. SahiSlip is built on that.
 - **Let AI read and tested code decide.** In ArzQuote the model never sees a price, so it can't invent one.
 - **Measure before claiming.** I score a model on data kept aside, next to a simple baseline, and write down what it gets wrong.
 - **Ship it tested.** SahiSlip, ArzQuote and FishMeasure run their tests on every push.
 
----
-
-## Projects
-
-| Project | Highlights | Stack |
-|:--|:--|:--|
-| **[SahiSlip](https://github.com/amy666naik/sahislip)**<br>Seals a shop's bill inside its UPI payment, so a change made later shows · [try to fool it](https://amy666naik.github.io/sahislip/)<br>[![tests](https://github.com/amy666naik/sahislip/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/sahislip/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 300 made-up bills: caught all 150 changed ones, against 76 without the seal, and stopped 5 of 150 honest ones · 218 real receipts with no seal: caught 30 of 35 altered ones, stopped 20 of 183 genuine ones | Python, FastAPI, SQL, React, TypeScript, ONNX |
-| **[ArzQuote](https://github.com/amy666naik/arzquote)**<br>AI assistant that turns messy customer messages in three languages into checked quotes<br>[![tests](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/arzquote/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 36 messy sample messages: simple rules got 5 right, Gemini 3.8 Flash all 36 · the AI never sets a price · a person approves every quote | Python, Gemini, FastAPI, SQL, Streamlit |
-| **UE-CLIP** (paper)<br>Efficient open-vocabulary semantic segmentation | 51.89% mIoU on ADE20K · prompt budget cut from 30 to 7 · 4.3× less cross-attention compute | PyTorch, CLIP, ViT-Adapter |
-| **[FishMeasure](https://github.com/amy666naik/FishMeasure)**<br>Fish species ID and length measurement from catch photos<br>[![tests](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml/badge.svg)](https://github.com/amy666naik/FishMeasure/actions/workflows/ci.yml) ![MIT](https://img.shields.io/badge/license-MIT-blue) | 99.6% species accuracy · 1.11 cm mean length error · perspective correction for tilted photos | PyTorch, YOLO11, OpenCV |
-| **[Smart Blind Stick](https://github.com/amy666naik/smart-blind-stick)** (team)<br>AI mobility aid for visually impaired users | Built the safety and emergency module: fall detection, manual SOS and guardian alerts ([PR #8](https://github.com/gee-46/smart-blind-stick/pull/8)) | FastAPI, SQLAlchemy, pytest |
-
-Also: [AeroSense](https://github.com/amy666naik/AeroSense) (team), acoustic fault detection for UAV propellers (PyTorch, Librosa)
-
-### How they work
+## How they work
 
 <sub>Click a project to open it.</sub>
 
@@ -100,6 +143,7 @@ flowchart TB
 - The model only reads the message. It never sees or writes a price, so it can't invent one.
 - A second company, in another country and industry, was added with three data files and no code changes.
 - Scored on 84 made-up messages kept aside for testing. On the 36 messy ones, simple rules got 5 fully right, Gemini 3.5 Flash-Lite 30 and Gemini 3.8 Flash all 36.
+- The demo has no server and no AI model. The same app runs inside the page, with the simple rules, so it is easy to catch out.
 
 </details>
 
@@ -138,7 +182,7 @@ flowchart TB
 
 - One class-agnostic YOLO11 model finds every fish and a separate classifier names the species, so adding new species means retraining only the classifier.
 - Length is measured in centimetres on the board plane, along a midline that follows bent fish. The board also corrects camera tilt: 5.5% error at 40° instead of 27.5%.
-- Evaluated with leakage-safe splits by fish group and cluster-bootstrap confidence intervals; 65 tests run on every push.
+- Evaluated with leakage-safe splits by fish group and cluster-bootstrap confidence intervals; 71 tests run on every push.
 
 </details>
 
