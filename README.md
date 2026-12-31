@@ -272,7 +272,7 @@ Open-vocabulary segmentation models label every pixel by comparing the image wit
 <summary><b>A bit more about me</b></summary>
 <br>
 
-- I enjoy the part where technology meets people: understanding the problem, building the solution and explaining it clearly. It helps that I like debating, and have won Best Speaker in a parliamentary debate.
+- I enjoy the part where technology meets people: understanding the problem, building the solution and explaining it clearly. It helps that I'm a good speaker, and have won multiple debates and speech competitions.
 - I grew up in Jeddah, Saudi Arabia, by the Red Sea, which is where my interest in fisheries monitoring (and FishMeasure) comes from.
 - I speak English, Hindi, Arabic, Urdu, Marathi and Kannada.
 
